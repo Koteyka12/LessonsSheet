@@ -1,0 +1,40 @@
+﻿<Window x:Class="LessonsSheet.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:v="clr-namespace:LessonsSheet.View"
+        mc:Ignorable="d"
+        Title="Приложение" 
+        Style="{StaticResource CustomWindow}" 
+        Width="750"
+        Height="500"
+        WindowStartupLocation="Manual" MouseDown="Window_MouseDown"
+        x:Name="MainWindowRoot">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Menu FontSize="14">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Открыть" Command="{Binding OpenSheetFileCommand}"/>
+                <MenuItem Header="Сохранить как" Command="{Binding SaveSheetFileCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Страница">
+                <MenuItem Header="Конструктор расписания" Command="{Binding TransitionPageToSheetConstuctorCommand}" CommandParameter="{Binding ElementName=contentControl}" />
+                <MenuItem Header="Редактировать данные" Command="{Binding TransitionPageToDataEditorCommand}" CommandParameter="{Binding ElementName=contentControl}" />
+            </MenuItem>
+            <MenuItem Header="Окно">
+                <MenuItem Header="Параметры" Command="{Binding OpenSettingsModalWindowCommand}"/>
+            </MenuItem>
+        </Menu>
+        <!--<Frame x:Name="MainFrame"
+               NavigationUIVisibility="Hidden"
+               Source="View/LessonSheetConstructorPage.xaml"
+               Grid.Row="1"/>-->
+        <ContentControl x:Name="contentControl"
+                        Grid.Row="1"/>
+    </Grid>
+</Window>
+    

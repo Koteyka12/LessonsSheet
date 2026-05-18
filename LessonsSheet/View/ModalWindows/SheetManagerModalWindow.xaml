@@ -1,0 +1,41 @@
+﻿<Window x:Class="LessonsSheet.View.ModalWindows.SheetManagerModalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Style="{StaticResource SheetManagerModalWindow}"
+        Title="SheetMangaerModalWindow" SizeToContent="WidthAndHeight"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+        
+        <ListBox ItemsSource="{Binding SheetList}"
+                 SelectedItem="{Binding SelectedSheet}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Column="1">
+            <Button Style="{StaticResource DefaultButton}" Content="Новое" 
+                    Command="{Binding CreateNewSheetCommand}"/>
+            <Button Style="{StaticResource DefaultButton}" Content="Открыть" 
+                    Command="{Binding OpenExistingSheetCommand}"/>
+            <Button Style="{StaticResource DefaultButton}" Content="Удалить" />
+            <Button Style="{StaticResource DefaultButton}" Content="Сохранить" 
+                    Command="{Binding SaveSheetCommand}" Cursor="Hand"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+            <TextBox Text="{Binding NewSheetName}" FontSize="16"/>
+            <DatePicker SelectedDate="{Binding NewSheetDateStart}"/>
+            <DatePicker SelectedDate="{Binding NewSheetDateEnd}"/>
+            <CheckBox Content="Чётная неделя" IsChecked="{Binding NewSheetIsEven}"/>
+        </StackPanel>
+    </Grid>
+</Window>

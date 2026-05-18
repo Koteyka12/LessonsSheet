@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ObjectModel" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LessonsSheet.Entities\LessonsSheet.Entities.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Workers\LessonsSheet.Workers.csproj" />
+  </ItemGroup>
+
+</Project>

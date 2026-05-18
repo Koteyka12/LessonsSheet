@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script type="text/javascript" src="/js/GenerateTable.js"></script>
+</head>
+
+<body>
+    <div class="content">
+        <div class="combobox">
+            <select id="category" name="category" onchange="FillTitles()">
+                <option value="">Выберите категорию</option>
+                <option value="groups">Группы</option>
+                <option value="teachers">Преподователи</option>
+            </select>
+            <select id="value" name="value" onchange="GenerateTableGroup()" onload="GenerateTableGroup()" hidden></select>
+        </div>
+        <div class="table"></div>
+    </div>
+</body>
+
+</html>

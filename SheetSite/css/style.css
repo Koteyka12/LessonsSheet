@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    background-color: #fbfbfb;
+}
+
+a {
+    color: #49688e;
+    font-weight: bold;
+    font-size: 14pt;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.space {
+    border: 0;
+}
+
+td {
+    text-align: center;
+    padding: 10px;
+    border: 1px black solid;
+    font-family: Georgia, 'Times New Roman', Times, serif
+}
+
+th {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #49688e;
+    color: #fbfbfb;
+    border: 1px black solid;
+}
+
+.content {
+    margin: 10px auto 0 auto;
+    width: 60vw;
+}
+
+.combobox {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 10px;
+}
+
+.value {
+    grid-column: 1;
+}
+
+select {
+    margin: auto;
+    width: 100%;
+    height: 35px;
+    padding: 4px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 8px #999;
+    background: #49688e;
+    color: #fbfbfb;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}

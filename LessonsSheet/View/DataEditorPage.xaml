@@ -1,0 +1,178 @@
+﻿<UserControl x:Class="LessonsSheet.View.DataEditorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:cb="clr-namespace:LessonsSheet.Styling.Style.Button"
+      mc:Ignorable="d"
+      x:Name="DataEditorPageRoot">
+    <UserControl.InputBindings>
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}"/>
+        <MouseBinding MouseAction="LeftClick" Command="{Binding FocusCommand}" CommandParameter="{Binding ElementName=DataEditorPageRoot}"/>
+    </UserControl.InputBindings>
+    <UserControl.Resources>
+        <Style TargetType="{x:Type Grid}">
+            <Style.Triggers>
+                <Trigger Property="IsVisible" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" Duration="0:0:0.2" From="0" To="1"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ButtonAdd" BasedOn="{StaticResource AddButton}" TargetType="{x:Type cb:CustomButtons}">
+            <Setter Property="Command" Value="{Binding AddItemCommand}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Grid.Row" Value="1"/>
+        </Style>
+
+        <Style BasedOn="{StaticResource RemoveButton}" TargetType="{x:Type Button}">
+            <Setter Property="Command" Value="{Binding ElementName=DataEditorPageRoot,Path=DataContext.RemoveItemCommand}"/>
+            <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+        </Style>
+
+        <Style BasedOn="{StaticResource DataGridList}" TargetType="{x:Type DataGrid}">
+            <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderList}"/>
+            <Setter Property="CellStyle" Value="{StaticResource DataGridCellList}"/>
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridColumnHeaderList}"/>
+        </Style>
+
+        <Style x:Key="HeaderDataGrid" BasedOn="{StaticResource DataGridColumnHeaderList}" TargetType="DataGridColumnHeader">
+            <Setter Property="IsEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <TabControl x:Name="CategoryList" Style="{StaticResource ListTabControl}" 
+                    SelectionChanged="CategoryList_SelectionChanged"
+                    SelectedIndex="{Binding CurrentDataContext}">
+            <TabItem Header="Группы">
+                <TabItem.Content>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid ItemsSource="{Binding Groups, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding ShortName}" Width="*" Header="Краткое название"/>
+                                <DataGridTextColumn Binding="{Binding Specialization}" Width="5*" Header="Полное название"/>
+                                <DataGridTemplateColumn Width="30" HeaderStyle="{StaticResource HeaderDataGrid}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <cb:CustomButtons Style="{StaticResource ButtonAdd}" Text="{Binding NewItemTitle}">
+                            <cb:CustomButtons.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding AddItemCommand}"/>
+                            </cb:CustomButtons.InputBindings>
+                        </cb:CustomButtons>
+                    </Grid>
+                </TabItem.Content>
+            </TabItem>
+            <TabItem Header="Дисциплины">
+                <TabItem.Content>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid ItemsSource="{Binding Disciplines, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Name}" Width="*" Header="Название дисциплины"/>
+                                <DataGridTemplateColumn Width="30" HeaderStyle="{StaticResource HeaderDataGrid}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <cb:CustomButtons Style="{StaticResource ButtonAdd}" Text="{Binding NewItemTitle}">
+                            <cb:CustomButtons.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding AddItemCommand}"/>
+                            </cb:CustomButtons.InputBindings>
+                        </cb:CustomButtons>
+                    </Grid>
+                </TabItem.Content>
+            </TabItem>
+            <TabItem Header="Преподаватели">
+                <TabItem.Content>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid ItemsSource="{Binding Teachers, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding FullName}" Width="*" Header="Ф.И.О. преподавателя"/>
+                                <DataGridTemplateColumn Width="30" HeaderStyle="{StaticResource HeaderDataGrid}" >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <cb:CustomButtons Style="{StaticResource ButtonAdd}" Text="{Binding NewItemTitle}">
+                            <cb:CustomButtons.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding AddItemCommand}"/>
+                            </cb:CustomButtons.InputBindings>
+                        </cb:CustomButtons>
+                    </Grid>
+                </TabItem.Content>
+            </TabItem>
+            <TabItem Header="Кабинеты">
+                <TabItem.Content>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="60"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid ItemsSource="{Binding Cabinets, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding ShortName}" Width="*" Header="Краткое название"/>
+                                <DataGridTextColumn Binding="{Binding FullName}" Width="5*" Header="Полное название"/>
+                                <DataGridTemplateColumn Width="30" HeaderStyle="{StaticResource HeaderDataGrid}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <cb:CustomButtons Style="{StaticResource ButtonAdd}" Text="{Binding NewItemTitle}">
+                            <cb:CustomButtons.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding AddItemCommand}" />
+                            </cb:CustomButtons.InputBindings>
+                        </cb:CustomButtons>
+                    </Grid>
+                </TabItem.Content>
+            </TabItem>
+        </TabControl>
+        <Button x:Name="SaveButton" Content="Сохранить" 
+                Height="30"
+                Width="142"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Left"
+                Style="{DynamicResource SaveButton}"
+                Command="{Binding SaveCommand}" Cursor="Hand"/>
+    </Grid>
+</UserControl>

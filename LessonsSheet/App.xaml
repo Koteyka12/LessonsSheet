@@ -1,0 +1,47 @@
+﻿<Application x:Class="LessonsSheet.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LessonsSheet"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styling/Style/Color/Colors.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/Button/CustomButtons.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/Window/CustomWindows.xaml" />
+
+                <ResourceDictionary Source="Styling/Style/Window/ModalWindow/CustomModalWindow/CustomModalWindow.xaml" />
+                <ResourceDictionary Source="Styling/Style/Window/ModalWindow/CustomFullSheetModalWindow/FullSheetModalWindow.xaml" />
+                <ResourceDictionary Source="Styling/Style/Window/ModalWindow/CustomNotifyModalWindow.xaml" />
+                <ResourceDictionary Source="Styling/Style/Window/ModalWindow/SheetManagerModalWindow/SheetManagerModalWindow.xaml" />
+                <ResourceDictionary Source="Styling/Style/Window/ModalWindow/CustomSettingsModalWindow/CustomSettingsModalWindow.xaml" />
+
+                <ResourceDictionary Source="Styling/Style/Table/CustomTable.xaml" />
+
+                <ResourceDictionary Source="Styling/Style/DocumentViewer/CustomDocumentViewer.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/LessonDataGrid/DataGridCustom.xaml" />
+                <ResourceDictionary Source="Styling/Style/LessonDataGrid/DataGridList.xaml" />
+                <ResourceDictionary Source="Styling/Style/LessonDataGrid/DataGridNotify.xaml" />
+                <ResourceDictionary Source="Styling/Style/LessonDataGrid/DataGridSheet.xaml" />
+
+                <ResourceDictionary Source="Styling/Style/NumericUpDown/NumericUpDown.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/ComboBox/CustomComboBox.xaml" />
+                <ResourceDictionary Source="Styling/Style/ComboBox/SearchInComboBox.xaml" />
+
+                <ResourceDictionary Source="Styling/Style/TabControl/CustomTabControl.xaml" />
+                <ResourceDictionary Source="Styling/Style/TabControl/ListTabControl.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/Menu/CustomMenu.xaml" />
+                <ResourceDictionary Source="Styling/Style/Menu/CustomContextMenu.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/ListBox/CustomListBox.xaml" />
+                
+                <ResourceDictionary Source="Styling/Style/CheckBox/CheckBoxCustom.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

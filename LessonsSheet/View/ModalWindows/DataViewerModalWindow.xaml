@@ -1,0 +1,53 @@
+﻿<Window x:Class="LessonsSheet.View.ModalWindows.DataViewerModalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:сcb="clr-namespace:LessonsSheet.Styling.Style.ComboBox"
+        xmlns:local="clr-namespace:LessonsSheet.View.ModalWindows"
+        mc:Ignorable="d"
+        Style="{StaticResource CustomModalWindow}"
+        Width="700"
+        Height="400"
+        Title="DataViewerModalWindow">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <сcb:ComboBox x:Name="SelectCategory" DockPanel.Dock="Left" Style="{DynamicResource CustomComboBox}" 
+                            Header="Выбор категории"
+                            ItemsSource="{Binding ContextHeaders}"
+                            Height="30"
+                            SelectionChanged="SelectCategory_SelectionChanged">
+        </сcb:ComboBox>
+        <Border x:Name="CategoryGrid" Grid.Column="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!--<сcb:ComboBox DockPanel.Dock="Right" Margin="10,0,0,0" Style="{DynamicResource CustomComboBox}" 
+                                      Header="Дисциплина"
+                                      ItemsSource="{Binding GroupsShortNames}"
+                                      SelectedItem="{Binding CurrentGroupShortName}" Height="30"/>
+                    <сcb:ComboBox Grid.Column="1" DockPanel.Dock="Right" Margin="10,0,0,0" Style="{DynamicResource CustomComboBox}" 
+                                      Header="Преподователь"
+                                      ItemsSource="{Binding GroupsShortNames}"
+                                      SelectedItem="{Binding CurrentGroupShortName}" Height="30"/>
+                    <сcb:ComboBox Grid.Column="2" DockPanel.Dock="Right" Margin="10,0,10,0" Style="{DynamicResource CustomComboBox}" 
+                                      Header="Группа"
+                                      ItemsSource="{Binding GroupsShortNames}"
+                                      SelectedItem="{Binding CurrentGroupShortName}" Height="30"/>-->
+            </Grid>
+        </Border>
+        <DataGrid x:Name="DataViewGrid"
+                    Grid.Row="1" ItemsSource="{Binding DataCollection}"
+                    Style="{StaticResource DataGridCustom}"
+                    ColumnHeaderStyle="{StaticResource DataGridColumnHeaderCustom}"
+                    CellStyle="{StaticResource DataGridCellCustom}"
+                    AutoGenerateColumns="True">
+        </DataGrid>
+    </Grid>
+</Window>

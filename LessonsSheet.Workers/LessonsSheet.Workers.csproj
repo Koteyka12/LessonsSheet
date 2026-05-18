@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="10.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LessonsSheet.BaseContext\LessonsSheet.Context.csproj" />
+    <ProjectReference Include="..\LessonsSheet.BusinessLayerExtensions\LessonsSheet.BusinessLayerExtensions.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Dto\LessonsSheet.Dto.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Settings\LessonsSheet.Settings.csproj" />
+    <ProjectReference Include="..\LessonsSheet.SiteContext\LessonsSheet.SiteContext.csproj" />
+  </ItemGroup>
+
+</Project>

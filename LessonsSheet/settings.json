@@ -1,0 +1,24 @@
+﻿[
+  {
+    "CategoryKey": "appSettings",
+    "CategoryName": "Приложение",
+    "Settings": [
+      {
+        "SettingKey": "siteDBConnectionString",
+        "SettingName": "Строка подключения к базе данных сайта расписания",
+        "Value": "Host=localhost;Port=5432;Database=usersdb;Username=postgres;Password=admin"
+      }
+    ]
+  },
+  {
+    "CategoryKey": "constructorSettings",
+    "CategoryName": "Конструктор",
+    "Settings": [
+      {
+        "SettingKey": "lessonsPerDay",
+        "SettingName": "Количество занятий в день",
+        "Value": 5
+      }
+    ]
+  }
+]

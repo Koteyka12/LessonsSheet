@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="settings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="settings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="5.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="5.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Unity" Version="5.11.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LessonsSheet.BaseContext\LessonsSheet.Context.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Collections\LessonsSheet.Collections.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Context.PostgreSQL\LessonsSheet.SiteContext.PostgreSQL.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Context.SQLite\LessonsSheet.Context.SQLite.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Dto\LessonsSheet.Dto.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Settings\LessonsSheet.Settings.csproj" />
+    <ProjectReference Include="..\LessonsSheet.Workers\LessonsSheet.Workers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="LessonsSheet.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Styling\CustomElements\TableSheet.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\CustomNotifyModalWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\CustomModalWindow\CustomModalWindowButtons.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\CustomModalWindow\CustomModalWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\CustomSettingsModalWindow\CustomSettingsModalWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\CustomSettingsModalWindow\CustomSettingsModalWindowButtons.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\SheetManagerModalWindow\SheetManagerModalWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styling\Style\Window\ModalWindow\SheetManagerModalWindow\SheetManagerModalWindowButtons.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,61 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--Control colors.-->
+    <Color x:Key="WindowColor">#3B5998</Color>
+    <Color x:Key="ContentAreaColorLight">White</Color>
+    <Color x:Key="ContentAreaColorDark">#FFA8A8A8</Color>
+    <Color x:Key="AlternatingRowColor">#FFEDEDED</Color>
+
+    <Color x:Key="DisabledControlLightColor">#FFE8EDF9</Color>
+    <Color x:Key="DisabledControlDarkColor">#FFC5CBF9</Color>
+    <Color x:Key="DisabledForegroundColor">#FF888888</Color>
+
+    <Color x:Key="SelectionBackgroundColor">#EEEEEE</Color>
+    <Color x:Key="SelectedBackgroundColor">#DDDDDD</Color>
+    <Color x:Key="SelectedUnfocusedColor">#FFDDDDDD</Color>
+
+    <Color x:Key="ControlLightColor">White</Color>
+    <Color x:Key="ControlMediumColor">#AAA</Color>
+    <Color x:Key="ControlDarkColor">Gray</Color>
+
+    <Color x:Key="ControlAddButtonLightColor">#44944A</Color>
+    <Color x:Key="ControlAddButtonDarkColor">#34743A</Color>
+
+    <Color x:Key="ControlRemoveButtonLightColor">#ed0c0c</Color>
+    <Color x:Key="ControlRemoveButtonDarkColor">#9c1a1a</Color>
+
+    <Color x:Key="ControlSaveButtonLightColor">#3B5998</Color>
+    <Color x:Key="ControlSaveButtonDarkColor">#052A6E</Color>
+
+    <Color x:Key="ControlMouseOverColor">#FFDDDDDD</Color>
+    <Color x:Key="ControlMouseOverMenuColor">#4C71BD</Color>
+    <Color x:Key="ControlPressedColor">#BBB</Color>
+
+    <Color x:Key="GlyphColor">#FF444444</Color>
+    <Color x:Key="GlyphColorLight">White</Color>
+    <Color x:Key="GlyphColorDark">Black</Color>
+    <Color x:Key="GlyphMouseOver">sc#1, 0.004391443, 0.002428215, 0.242281124</Color>
+
+    <!--Border colors-->
+    <Color x:Key="BorderLightColor">#FFCCCCCC</Color>
+    <Color x:Key="BorderMediumColor">#FF888888</Color>
+    <Color x:Key="BorderDarkColor">#FF444444</Color>
+
+    <Color x:Key="BorderMouseOverColor">#0078BF</Color>
+    <Color x:Key="BorderPressedColor">#400078BF</Color>
+
+    <Color x:Key="PressedBorderLightColor">#FF888888</Color>
+    <Color x:Key="PressedBorderDarkColor">#FF444444</Color>
+
+    <Color x:Key="DisabledBorderLightColor">#FFAAAAAA</Color>
+    <Color x:Key="DisabledBorderDarkColor">#FF888888</Color>
+
+    <Color x:Key="DefaultBorderBrushDarkColor">Black</Color>
+
+    <!--Control-specific resources.-->
+    <Color x:Key="HeaderTopColor">#FFC5CBF9</Color>
+    <Color x:Key="DatagridCurrentCellBorderColor">Black</Color>
+    <Color x:Key="SliderTrackDarkColor">#FFC5CBF9</Color>
+
+    <Color x:Key="NavButtonFrameColor">#FFE8EDF9</Color>
+</ResourceDictionary>

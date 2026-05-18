@@ -1,0 +1,77 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="{x:Type Slider}" TargetType="{x:Type Slider}">
+        <Setter Property="FocusVisualStyle"
+                Value="{x:Null}"/>
+    </Style>
+    <Style x:Key="{x:Type DocumentViewer}"
+       TargetType="{x:Type DocumentViewer}">
+        <Setter Property="Foreground"
+          Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+        <Setter Property="Background"
+          Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
+        <Setter Property="FocusVisualStyle"
+          Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DocumentViewer}">
+                    <Border BorderThickness="{TemplateBinding BorderThickness}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                Focusable="False">
+                        <Grid KeyboardNavigation.TabNavigation="Local">
+                            <Grid.Background>
+                                <SolidColorBrush Color="{DynamicResource WindowColor}" />
+                            </Grid.Background>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ToolBar ToolBarTray.IsLocked="True"
+                     KeyboardNavigation.TabNavigation="Continue" TextBlock.Foreground="White">
+                                <ToolBar.Background>
+                                    <SolidColorBrush Color="{StaticResource WindowColor}"/>
+                                </ToolBar.Background>
+                                <Button x:Name="Print" Command="ApplicationCommands.Print" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      Content="Печать" />
+                                <Separator />
+                                <Button Command="NavigationCommands.IncreaseZoom" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      Content="Приблизить" />
+                                <Button Command="NavigationCommands.DecreaseZoom" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      Content="Отдалить" />
+                                <Separator />
+                                <Button Command="NavigationCommands.Zoom" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      CommandParameter="100.0"
+                      Content="Актуальный размер" />
+                                <Button Command="DocumentViewer.FitToWidthCommand" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      Content="Размер по ширине" />
+                                <Button Command="DocumentViewer.FitToMaxPagesAcrossCommand" Foreground="White"
+                      CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                      CommandParameter="1"
+                      Content="Вся страница" />
+                                <Separator />
+                                <Slider Value="{Binding Size,Mode=TwoWay}" Minimum="20" Maximum="500" Width="150"/>
+                                <TextBox Text="{Binding Size,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                            </ToolBar>
+
+                            <ScrollViewer Grid.Row="1"
+                          CanContentScroll="true"
+                          HorizontalScrollBarVisibility="Auto"
+                          x:Name="PART_ContentHost"
+                          IsTabStop="true">
+                                <ScrollViewer.Background>
+                                    <SolidColorBrush Color="{DynamicResource ControlMediumColor}"/>
+                                </ScrollViewer.Background>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
